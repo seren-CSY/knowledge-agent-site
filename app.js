@@ -126,7 +126,7 @@
   $('#prevStep').addEventListener('click', function () { selectStep(currentStep - 1); });
   $('#nextStep').addEventListener('click', function () { selectStep(currentStep + 1); });
 
-  // 复制任务指令。无真实大象 URL，因此复制完成后给予明确反馈。
+  // 复制任务指令。无真实工作台 URL，因此复制完成后给予明确反馈。
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
@@ -147,14 +147,14 @@
   $$('.copy-action').forEach(function (button) {
     button.addEventListener('click', function () {
       copyText(button.dataset.prompt).then(function () {
-        toast('指令已复制，可粘贴到大象执行');
+        toast('指令已复制，可粘贴到工作台执行');
       }).catch(function () {
         toast('复制失败，请手动复制指令');
       });
     });
   });
   $$('.elephant-action').forEach(function (button) {
-    button.addEventListener('click', function () { toast('请在大象中打开“数字员工小圆”'); });
+    button.addEventListener('click', function () { toast('请在工作台中打开“数字员工小圆”'); });
   });
   $('#openCases').addEventListener('click', function () { toast('完整案例库链接待接入'); });
 

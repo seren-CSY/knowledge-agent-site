@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数字员工小圆</title>
-  <meta name="description" content="在大象里完成知识挖掘、审核与发布">
+  <meta name="description" content="在工作台里完成知识挖掘、审核与发布">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,8 +29,8 @@
       <div class="page hero-grid">
         <div class="hero-copy">
           <span class="eyebrow neutral">面向 BPI / 知识运营同学</span>
-          <h1>在<span>大象<sup>↗</sup></span>里完成<br><em>知识挖掘、审核与发布</em></h1>
-          <p>选择一项任务，把示例指令带到大象执行。数字员工会调用对应 Skill，并返回可检查的学城报告；关键发布动作仍由 BPI 人工确认。</p>
+          <h1>在<span>工作台<sup>↗</sup></span>里完成<br><em>知识挖掘、审核与发布</em></h1>
+          <p>选择一项任务，把示例指令带到工作台执行。数字员工会调用对应 Skill，并返回可检查的学城报告；关键发布动作仍由 BPI 人工确认。</p>
           <div class="hero-actions">
             <button class="primary elephant-action" type="button"><i>◯</i> 打开数字员工小圆 <b>↗</b></button>
             <span class="hero-tip"><i>◔</i> 首次进入或切换任务时，先发送 <code>/new</code> 重置上下文</span>
@@ -56,7 +56,7 @@
             <span class="eyebrow">完整操作示例</span>
             <h2>一次真实任务如何完成</h2>
           </div>
-          <p>以下以“神券包退款”为例，模拟在同一个大象会话中完成知识挖掘、审核、生成预览和人工确认。点击步骤切换对话。</p>
+          <p>以下以“神券包退款”为例，模拟在同一个工作台会话中完成知识挖掘、审核、生成预览和人工确认。点击步骤切换对话。</p>
         </div>
 
         <div class="experience-grid">
@@ -81,7 +81,7 @@
 
           <div class="demo-column">
             <div class="demo-topline"><span><b id="stepNumber">STEP 00</b>　<strong id="stepName">每日自动打招呼</strong></span><button id="skillDetail" type="button">查看 Skill 详情 ↗</button></div>
-            <div class="chat-shot" id="chatShot" aria-label="数字员工小圆 大象对话示例">
+            <div class="chat-shot" id="chatShot" aria-label="数字员工小圆 工作台对话示例">
               <div class="chat-appbar">
                 <span class="chat-avatar"><img src="assets/数字员工头像生成需求.png" alt=""></span>
                 <strong>数字员工小圆</strong>
@@ -118,7 +118,7 @@
       <div class="page">
         <div class="section-heading">
           <span class="eyebrow">任务启动台</span>
-          <h2>选一项任务，直接去大象执行</h2>
+          <h2>选一项任务，直接去工作台执行</h2>
           <p>指令中的时间、FAQ 层级和学城链接请替换为你的实际信息。点击按钮会复制完整指令并打开数字员工。</p>
         </div>
 
@@ -128,7 +128,7 @@
             <p>从线上工单会话中发现知识缺口并生成候选 QA。</p>
             <div class="prompt">帮我挖掘最近 X 天一级FAQ到店餐饮-二级FAQ秒提订单的知识问题</div>
             <p class="output">产出：知识挖掘报告：工单概览、候选知识池与建议行动</p>
-            <button class="primary copy-action" type="button" data-prompt="帮我挖掘最近 X 天一级FAQ到店餐饮-二级FAQ秒提订单的知识问题"><i>◯</i> 复制指令并去大象　↗</button>
+            <button class="primary copy-action" type="button" data-prompt="帮我挖掘最近 X 天一级FAQ到店餐饮-二级FAQ秒提订单的知识问题"><i>◯</i> 复制指令并去工作台　↗</button>
           </article>
 
           <article class="task-card">
@@ -136,7 +136,7 @@
             <p>对已有挖掘报告排序，给出评分和排序依据。</p>
             <div class="prompt">帮我对挖掘报告做审核排序：&lt;挖掘报告学城链接&gt;</div>
             <p class="output">产出：审核排序报告：优先级、分数与排序原因</p>
-            <button class="primary copy-action" type="button" data-prompt="帮我对挖掘报告做审核排序：<挖掘报告学城链接>"><i>◯</i> 复制指令并去大象　↗</button>
+            <button class="primary copy-action" type="button" data-prompt="帮我对挖掘报告做审核排序：<挖掘报告学城链接>"><i>◯</i> 复制指令并去工作台　↗</button>
           </article>
 
           <article class="task-card">
@@ -144,7 +144,7 @@
             <p>把审核结果转为可粘贴到配置台的知识初稿。</p>
             <div class="prompt">帮我把这份审核报告里优先级为x的知识发布出去：&lt;审核报告学城链接&gt;</div>
             <p class="output">产出：发布预览：知识初稿、补充位置与操作指引</p>
-            <button class="primary copy-action" type="button" data-prompt="帮我把这份审核报告里优先级为x的知识发布出去：<审核报告学城链接>"><i>◯</i> 复制指令并去大象　↗</button>
+            <button class="primary copy-action" type="button" data-prompt="帮我把这份审核报告里优先级为x的知识发布出去：<审核报告学城链接>"><i>◯</i> 复制指令并去工作台　↗</button>
           </article>
         </div>
 
@@ -161,12 +161,12 @@
           <span class="eyebrow">使用说明</span>
           <h2>怎么开始</h2>
           <ol>
-            <li><i>1</i><div><b>打开数字员工</b><p>点击页面中的“大象体验”按钮，系统会打开对应公众号会话。</p></div></li>
+            <li><i>1</i><div><b>打开数字员工</b><p>点击页面中的“工作台体验”按钮，系统会打开对应公众号会话。</p></div></li>
             <li><i>2</i><div><b>发送 /new</b><p>首次进入或开始一项新任务时发送 /new，避免历史上下文影响结果。</p></div></li>
             <li><i>3</i><div><b>直接描述任务</b><p>按业务、时间范围和 FAQ 层级说明需求；数字员工会调用对应 Skill。</p></div></li>
             <li><i>4</i><div><b>检查产物</b><p>打开返回的学城文档检查结果，涉及发布时由 BPI 做最终确认。</p></div></li>
           </ol>
-          <button class="primary elephant-action" type="button"><i>◯</i> 打开大象并开始　↗</button>
+          <button class="primary elephant-action" type="button"><i>◯</i> 打开工作台并开始　↗</button>
         </div>
 
         <div class="skills">
