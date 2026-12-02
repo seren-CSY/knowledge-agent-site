@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数字员工小圆</title>
+  <meta name="description" content="在大象里完成知识挖掘、审核与发布">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="数字员工小圆 首页">
+      <img src="assets/数字员工头像生成需求.png" alt="">
+      <strong>数字员工小圆</strong>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#experience">体验流程</a>
+      <a href="#tasks">发布任务</a>
+      <a href="#guide">使用说明</a>
+      <a href="#cases">案例库</a>
+    </nav>
+    <button class="theme-button" id="themeButton" type="button" aria-label="切换深浅模式">
+      <span class="moon">◔</span><span class="sun">☼</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-white">
+      <div class="page hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow neutral">面向 BPI / 知识运营同学</span>
+          <h1>在<span>大象<sup>↗</sup></span>里完成<br><em>知识挖掘、审核与发布</em></h1>
+          <p>选择一项任务，把示例指令带到大象执行。数字员工会调用对应 Skill，并返回可检查的学城报告；关键发布动作仍由 BPI 人工确认。</p>
+          <div class="hero-actions">
+            <button class="primary elephant-action" type="button"><i>◯</i> 打开数字员工小圆 <b>↗</b></button>
+            <span class="hero-tip"><i>◔</i> 首次进入或切换任务时，先发送 <code>/new</code> 重置上下文</span>
+          </div>
+        </div>
+
+        <aside class="fit-card">
+          <small>适合处理</small>
+          <ol>
+            <li><b>01</b><span>从历史工单中挖掘知识缺口</span></li>
+            <li><b>02</b><span>对候选知识做审核和优先级排序</span></li>
+            <li><b>03</b><span>生成符合规范的知识初稿与发布预览</span></li>
+          </ol>
+          <button type="button" class="case-link" data-scroll="#cases"><span>▥</span> 打开案例库 <em>持续更新 · 覆盖多条业务线</em></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="experience section-cream" id="experience">
+      <div class="page">
+        <div class="section-heading split-heading">
+          <div>
+            <span class="eyebrow">完整操作示例</span>
+            <h2>一次真实任务如何完成</h2>
+          </div>
+          <p>以下以“神券包退款”为例，模拟在同一个大象会话中完成知识挖掘、审核、生成预览和人工确认。点击步骤切换对话。</p>
+        </div>
+
+        <div class="experience-grid">
+          <div class="step-column" id="stepColumn">
+            <button class="flow-step active" type="button" data-step="0">
+              <span class="step-icon">☀</span><span><b>每日自动打招呼</b><small>奥分莱主动挖掘并推送今日报告</small></span><em>00　›</em>
+            </button>
+            <button class="flow-step" type="button" data-step="1">
+              <span class="step-icon">⌕</span><span><b>知识挖掘</b><small>从工单中识别知识缺口并执行</small></span><em>01　›</em>
+            </button>
+            <button class="flow-step" type="button" data-step="2">
+              <span class="step-icon">▣</span><span><b>审核排序</b><small>判断优先级并生成审核报告</small></span><em>02　›</em>
+            </button>
+            <button class="flow-step" type="button" data-step="3">
+              <span class="step-icon">▧</span><span><b>生成发布预览</b><small>根据审核结果生成知识初稿</small></span><em>03　›</em>
+            </button>
+            <button class="flow-step" type="button" data-step="4">
+              <span class="step-icon">✓</span><span><b>BPI 确认发布</b><small>人工审核后发布上线</small></span><em>04　›</em>
+            </button>
+            <p class="step-hint"><b>提示：</b>每一步都可单独执行。连续处理时可直接让数字员工“接着做”，切换到另一项任务前请发送 <code>/new</code>。</p>
+          </div>
+
+          <div class="demo-column">
+            <div class="demo-topline"><span><b id="stepNumber">STEP 00</b>　<strong id="stepName">每日自动打招呼</strong></span><button id="skillDetail" type="button">查看 Skill 详情 ↗</button></div>
+            <div class="chat-shot" id="chatShot" aria-label="数字员工小圆 大象对话示例">
+              <div class="chat-appbar">
+                <span class="chat-avatar"><img src="assets/数字员工头像生成需求.png" alt=""></span>
+                <strong>数字员工小圆</strong>
+              </div>
+              <div class="chat-conversation" id="chatConversation" aria-live="polite">
+                <div class="chat-system"><span>新会话已开始　<code>/new</code></span></div>
+                <div class="chat-user-row">
+                  <div class="chat-user-bubble">帮我挖掘最近一周一级 FAQ 到店餐饮、二级 FAQ 神券包退款的知识问题</div>
+                  <span class="chat-user-avatar">BI</span>
+                </div>
+                <div class="chat-agent-row">
+                  <span class="chat-avatar"><img src="assets/数字员工头像生成需求.png" alt=""></span>
+                  <div class="chat-agent-content">
+                    <div class="chat-agent-name">奥分莱　<code>skill-kb-miner ↗</code></div>
+                    <div class="chat-report">
+                      <h4>神券包退款问题 — 知识缺口挖掘报告</h4>
+                      <p>已完成最近一周相关工单分析，初筛出 3 组候选 QA。</p>
+                      <p><b>候选 QA 1：</b>团购订单退款后，神券包不会自动退款</p>
+                      <p><b>建议补充：</b>神券包与团购订单为两条独立链路，需要单独发起退款。</p>
+                      <button type="button">查看完整报告详情 ↗</button>
+                    </div>
+                    <small>数字员工小圆</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-pages"><button id="prevStep" type="button">← 上一步</button><span id="pageNumber">1 / 5</span><button id="nextStep" type="button">下一步 →</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tasks section-white" id="tasks">
+      <div class="page">
+        <div class="section-heading">
+          <span class="eyebrow">任务启动台</span>
+          <h2>选一项任务，直接去大象执行</h2>
+          <p>指令中的时间、FAQ 层级和学城链接请替换为你的实际信息。点击按钮会复制完整指令并打开数字员工。</p>
+        </div>
+
+        <div class="task-grid">
+          <article class="task-card">
+            <div class="task-title"><span>⌕</span><div><h3>挖掘知识问题</h3><code>skill-kb-miner</code></div></div>
+            <p>从线上工单会话中发现知识缺口并生成候选 QA。</p>
+            <div class="prompt">帮我挖掘最近 X 天一级FAQ到店餐饮-二级FAQ秒提订单的知识问题</div>
+            <p class="output">产出：知识挖掘报告：工单概览、候选知识池与建议行动</p>
+            <button class="primary copy-action" type="button" data-prompt="帮我挖掘最近 X 天一级FAQ到店餐饮-二级FAQ秒提订单的知识问题"><i>◯</i> 复制指令并去大象　↗</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-title"><span>▣</span><div><h3>审核候选知识</h3><code>skill-kb-reviewer</code></div></div>
+            <p>对已有挖掘报告排序，给出评分和排序依据。</p>
+            <div class="prompt">帮我对挖掘报告做审核排序：&lt;挖掘报告学城链接&gt;</div>
+            <p class="output">产出：审核排序报告：优先级、分数与排序原因</p>
+            <button class="primary copy-action" type="button" data-prompt="帮我对挖掘报告做审核排序：<挖掘报告学城链接>"><i>◯</i> 复制指令并去大象　↗</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-title"><span>▧</span><div><h3>生成发布预览</h3><code>skill-kb-publisher</code></div></div>
+            <p>把审核结果转为可粘贴到配置台的知识初稿。</p>
+            <div class="prompt">帮我把这份审核报告里优先级为x的知识发布出去：&lt;审核报告学城链接&gt;</div>
+            <p class="output">产出：发布预览：知识初稿、补充位置与操作指引</p>
+            <button class="primary copy-action" type="button" data-prompt="帮我把这份审核报告里优先级为x的知识发布出去：<审核报告学城链接>"><i>◯</i> 复制指令并去大象　↗</button>
+          </article>
+        </div>
+
+        <div class="complete-bar">
+          <div><b>需要三步连续完成？</b><p>帮我挖掘最近一天一级FAQ到店餐饮二级FAQ秒提订单的知识，并且排出优先级给我审核，最后生成发布预览</p></div>
+          <button class="primary copy-action" type="button" data-prompt="帮我挖掘最近一天一级FAQ到店餐饮二级FAQ秒提订单的知识，并且排出优先级给我审核，最后生成发布预览"><i>◯</i> 执行完整流程　↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide section-white" id="guide">
+      <div class="page guide-grid">
+        <div class="how-to">
+          <span class="eyebrow">使用说明</span>
+          <h2>怎么开始</h2>
+          <ol>
+            <li><i>1</i><div><b>打开数字员工</b><p>点击页面中的“大象体验”按钮，系统会打开对应公众号会话。</p></div></li>
+            <li><i>2</i><div><b>发送 /new</b><p>首次进入或开始一项新任务时发送 /new，避免历史上下文影响结果。</p></div></li>
+            <li><i>3</i><div><b>直接描述任务</b><p>按业务、时间范围和 FAQ 层级说明需求；数字员工会调用对应 Skill。</p></div></li>
+            <li><i>4</i><div><b>检查产物</b><p>打开返回的学城文档检查结果，涉及发布时由 BPI 做最终确认。</p></div></li>
+          </ol>
+          <button class="primary elephant-action" type="button"><i>◯</i> 打开大象并开始　↗</button>
+        </div>
+
+        <div class="skills">
+          <span class="eyebrow">SKILL 明细</span>
+          <h2>当前已接入能力</h2>
+          <div class="skill-list">
+            <article><div><code>skill-kb-miner</code><p>从工单中识别知识缺口或执行冲突。可在独立会话中调用，也可接续上一步结果。</p></div><p class="skill-links"><button type="button">案例</button><button type="button">Skill 详情 ↗</button></p></article>
+            <article><div><code>skill-kb-reviewer</code><p>判断优先级并生成审核报告。可在独立会话中调用，也可接续上一步结果。</p></div><p class="skill-links"><button type="button">案例</button><button type="button">Skill 详情 ↗</button></p></article>
+            <article><div><code>skill-kb-publisher</code><p>根据审核结果生成知识初稿。可在独立会话中调用，也可接续上一步结果。</p></div><p class="skill-links"><button type="button">案例</button><button type="button">Skill 详情 ↗</button></p></article>
+          </div>
+          <p class="skill-note">能力结果受输入范围、工单数据质量及现有知识覆盖情况影响，请以 BPI 最终审核结论为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases section-cream" id="cases">
+      <div class="page">
+        <div class="section-heading case-heading">
+          <div><span class="eyebrow">真实产出</span><h2>案例库与业务覆盖</h2><p>案例库持续更新，现已覆盖全部 8 条业务线；下方展示各业务线当前挖掘与审核结果。</p></div>
+          <button type="button" id="openCases">打开完整案例库　↗</button>
+        </div>
+
+        <div class="case-grid">
+          <article><header><b>到餐</b><span>约 80%</span></header><p>8 份报告 · 85 个工单</p><small>识别 4 项真实知识缺口</small></article>
+          <article><header><b>景旅</b><span>约 80%</span></header><p>12 份报告 · 162 个工单</p><small>识别 42 项真实知识缺口</small></article>
+          <article><header><b>酒店</b><span>约 70%</span></header><p>3 份报告 · 60 个工单</p><small>识别 3 项真实知识缺口</small></article>
+          <article><header><b>猫眼</b><span>约 80%</span></header><p>2 份报告 · 23 个工单</p><small>识别 3 项真实知识缺口</small></article>
+          <article><header><b>服务零售</b><span>约 70%</span></header><p>3 份报告 · 59 个工单</p><small>识别 5 项真实知识缺口</small></article>
+          <article><header><b>美团/点评平台</b><span>约 80%</span></header><p>3 份报告 · 31 个工单</p><small>新场景，产出基本可直接入库</small></article>
+          <article><header><b>交通</b><span class="pending">待审核</span></header><p>2 份报告 · 30 个工单</p><small>已完成全场景工单挖掘</small></article>
+          <article><header><b>门票度假</b><span class="pending">待审核</span></header><p>3 份报告 · 58 个工单</p><small>覆盖 3 个六级 FAQ 场景</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="data-card">
+            <header><b><span>▥</span> Agent 使用数据</b><small>更新于 2026-08-11</small></header>
+            <p class="data-label">流量总体概览</p>
+            <div class="metrics traffic">
+              <div><span>总 Query 数</span><b>7,152</b></div>
+              <div><span>活跃用户数</span><b>281</b></div>
+              <div><span>LLM 总调用次数</span><b>6,950</b></div>
+              <div><span>Skill 总调用次数</span><b>6,125</b></div>
+              <div><span>工具总调用次数</span><b>5,200</b></div>
+            </div>
+            <hr>
+            <p class="data-label">可用性总体概览</p>
+            <div class="metrics availability">
+              <div><span>整体成功率</span><b>98.7%</b></div>
+              <div><span>LLM 成功率</span><b>100.0%</b></div>
+              <div><span>整体失败次数</span><b>9</b></div>
+            </div>
+          </section>
+
+          <section class="limits-card">
+            <header><b><span>△</span> 已知限制</b></header>
+            <ul>
+              <li><i>P0</i><p>Agent天然缺少业务经验，依赖BPI输入或纠正</p><em>持续输入</em></li>
+              <li><i>P1</i><p>审核发布环节的案例仍在积累中，当前覆盖以知识挖掘环节为主</p><em>持续输入</em></li>
+              <li><i>P1</i><p>单次工单检索数量上限有限，需要多批次循环检索</p><em>规划中</em></li>
+              <li><i>P1</i><p>根据业务文档生成知识流程模板较固定，BPI可灵活调整</p><em>持续输入</em></li>
+              <li><i>P2</i><p>有时数据量较大，Agent思考时间较长或出错/异常</p><em>优化中</em></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page"><span><img src="assets/数字员工头像生成需求.png" alt="">数字员工小圆 · 内部能力</span><em>2026.07</em></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden>
+    <button class="modal-backdrop" type="button" aria-label="关闭弹窗"></button>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="关闭">×</button>
+      <span class="eyebrow">SKILL 明细</span>
+      <h3 id="modalTitle">skill-kb-miner</h3>
+      <p id="modalText">从工单中识别知识缺口或执行冲突。可在独立会话中调用，也可接续上一步结果。</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
